@@ -1,0 +1,444 @@
+{
+  "created_at": "2026-12-19T19:10:22+00:00",
+  "data_version": "8080b0d109cb",
+  "sklearn_version": "1.10.0",
+  "xgboost_version": "3.4.1",
+  "model": "XGBoost (tuned)",
+  "logistic": {
+    "C": 0.01,
+    "preprocessing": "build_preprocessor(linear=True) + StandardScaler"
+  },
+  "split": {
+    "seed": 42,
+    "train": 31647,
+    "validation": 6782,
+    "test": 6782,
+    "stratified": true
+  },
+  "business": {
+    "cost_per_call": 5.0,
+    "value_per_conversion": 50.0,
+    "budget_fractions": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "default_budget": 0.1,
+    "calls_in_test_at_default_budget": 678,
+    "break_even_probability": 0.1
+  },
+  "features": {
+    "used": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "pdays",
+      "previous",
+      "poutcome"
+    ],
+    "excluded": {
+      "duration": "durata della chiamata: nota solo a chiamata finita (e a durata 0 il risultato è già 'no')",
+      "campaign": "conta anche il contatto in corso: nota solo a campagna conclusa; nessun guadagno misurabile",
+      "month": "mese del contatto: identifica l'episodio di campagna (senza anno), non si trasferisce a una campagna nuova",
+      "day": "giorno del mese del contatto (nel dataset si chiama `day_of_week`): stesso problema di `month`",
+      "contact": "il 98% dei contatti con canale 'unknown' è del 2008: la categoria fa da proxy del periodo e in produzione il canale sarà sempre noto"
+    },
+    "columns_after_preprocessing": 31
+  },
+  "xgboost_hyperparameters": {
+    "colsample_bytree": 0.7895,
+    "eta": 0.0935,
+    "max_depth": 6,
+    "min_child_weight": 2.5323,
+    "alpha": 0.0399,
+    "lambda": 1.5253,
+    "subsample": 0.5414,
+    "objective": "binary:logistic",
+    "eval_metric": "logloss",
+    "num_round": 54,
+    "early_stopping_rounds": 50
+  },
+  "xgboost_sklearn_params": {
+    "colsample_bytree": 0.7895,
+    "learning_rate": 0.0935,
+    "max_depth": 6,
+    "min_child_weight": 2.5323,
+    "reg_alpha": 0.0399,
+    "reg_lambda": 1.5253,
+    "subsample": 0.5414
+  },
+  "n_trees_after_early_stopping": 54,
+  "tuning": {
+    "method": "RandomizedSearchCV",
+    "n_iter": 80,
+    "cv_folds": 5,
+    "metric": "average_precision",
+    "first_iteration_within_1se_of_best": 1,
+    "first_iteration_within_0.0005_of_best": 26,
+    "best_cv_pr_auc": 0.3908,
+    "default_cv_pr_auc": 0.3899,
+    "minutes": 3.2421
+  },
+  "monotone_constraints": {
+    "nessun vincolo": {
+      "cv_pr_auc": 0.3901,
+      "cv_conv_10": 282.6,
+      "val_conv_10": 291.0
+    },
+    "balance crescente (atteso dal business)": {
+      "cv_pr_auc": 0.3894,
+      "cv_conv_10": 280.4,
+      "val_conv_10": 291.0
+    },
+    "age crescente (ipotesi sbagliata)": {
+      "cv_pr_auc": 0.3862,
+      "cv_conv_10": 278.75,
+      "val_conv_10": 286.0
+    }
+  },
+  "test": {
+    "Casuale": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.1169,
+      "conv_5": 39.6383,
+      "lift_5": 1.0,
+      "profit_5": 286.9154,
+      "conv_10": 79.2766,
+      "lift_10": 1.0,
+      "profit_10": 573.8307,
+      "conv_20": 158.5532,
+      "lift_20": 1.0,
+      "profit_20": 1147.6615
+    },
+    "Regola poutcome = success": {
+      "roc_auc": 0.5845,
+      "pr_auc": 0.2093,
+      "conv_5": 156.1804,
+      "lift_5": 3.9401,
+      "profit_5": 6114.0208,
+      "conv_10": 189.6868,
+      "lift_10": 2.3927,
+      "profit_10": 6094.3416,
+      "conv_20": 256.6997,
+      "lift_20": 1.619,
+      "profit_20": 6054.9832
+    },
+    "Logistica (L2, C da CV)": {
+      "roc_auc": 0.7085,
+      "pr_auc": 0.3313,
+      "log_loss": 0.3212,
+      "brier": 0.0914,
+      "conv_5": 179.0,
+      "lift_5": 4.5158,
+      "profit_5": 7255.0,
+      "conv_10": 260.0,
+      "lift_10": 3.2797,
+      "profit_10": 9610.0,
+      "conv_20": 375.0,
+      "lift_20": 2.3651,
+      "profit_20": 11970.0
+    },
+    "Albero potato, regola 1 SE": {
+      "roc_auc": 0.7009,
+      "pr_auc": 0.3244,
+      "log_loss": 0.3172,
+      "brier": 0.0899,
+      "conv_5": 184.5075,
+      "lift_5": 4.6548,
+      "profit_5": 7530.3731,
+      "conv_10": 278.0515,
+      "lift_10": 3.5074,
+      "profit_10": 10512.5773,
+      "conv_20": 386.2806,
+      "lift_20": 2.4363,
+      "profit_20": 12534.0288
+    },
+    "Random forest": {
+      "roc_auc": 0.7281,
+      "pr_auc": 0.3756,
+      "log_loss": 0.3123,
+      "brier": 0.0887,
+      "conv_5": 188.0,
+      "lift_5": 4.7429,
+      "profit_5": 7705.0,
+      "conv_10": 296.0,
+      "lift_10": 3.7338,
+      "profit_10": 11410.0,
+      "conv_20": 398.0,
+      "lift_20": 2.5102,
+      "profit_20": 13120.0
+    },
+    "HistGradientBoosting": {
+      "roc_auc": 0.7252,
+      "pr_auc": 0.3703,
+      "log_loss": 0.3133,
+      "brier": 0.0891,
+      "conv_5": 179.0,
+      "lift_5": 4.5158,
+      "profit_5": 7255.0,
+      "conv_10": 288.0,
+      "lift_10": 3.6328,
+      "profit_10": 11010.0,
+      "conv_20": 401.0,
+      "lift_20": 2.5291,
+      "profit_20": 13270.0
+    },
+    "XGBoost (default ragionevoli)": {
+      "roc_auc": 0.7296,
+      "pr_auc": 0.3747,
+      "log_loss": 0.3116,
+      "brier": 0.0885,
+      "conv_5": 187.0,
+      "lift_5": 4.7177,
+      "profit_5": 7655.0,
+      "conv_10": 296.0,
+      "lift_10": 3.7338,
+      "profit_10": 11410.0,
+      "conv_20": 407.0,
+      "lift_20": 2.567,
+      "profit_20": 13570.0
+    },
+    "XGBoost (tuned)": {
+      "roc_auc": 0.7274,
+      "pr_auc": 0.3709,
+      "log_loss": 0.3122,
+      "brier": 0.0887,
+      "conv_5": 187.0,
+      "lift_5": 4.7177,
+      "profit_5": 7655.0,
+      "conv_10": 293.0,
+      "lift_10": 3.6959,
+      "profit_10": 11260.0,
+      "conv_20": 404.0,
+      "lift_20": 2.548,
+      "profit_20": 13420.0
+    },
+    "Modello perfetto (tetto)": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "conv_5": 339.0,
+      "lift_5": 8.5523,
+      "profit_5": 15255.0,
+      "conv_10": 678.0,
+      "lift_10": 8.5523,
+      "profit_10": 30510.0,
+      "conv_20": 793.0,
+      "lift_20": 5.0015,
+      "profit_20": 32870.0
+    }
+  },
+  "validation": {
+    "Casuale": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.1169,
+      "conv_10": 79.2766,
+      "lift_10": 1.0,
+      "profit_10": 573.8307
+    },
+    "Regola poutcome = success": {
+      "roc_auc": 0.5849,
+      "pr_auc": 0.2113,
+      "conv_10": 190.0553,
+      "lift_10": 2.3974,
+      "profit_10": 6112.7634
+    },
+    "Modello perfetto (tetto)": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "conv_10": 678.0,
+      "lift_10": 8.5523,
+      "profit_10": 30510.0
+    },
+    "Logistica (L2, C da CV)": {
+      "roc_auc": 0.7169,
+      "pr_auc": 0.3483,
+      "log_loss": 0.3182,
+      "conv_10": 267.0,
+      "lift_10": 3.368,
+      "profit_10": 9960.0
+    },
+    "Albero completo": {
+      "roc_auc": 0.5775,
+      "pr_auc": 0.1506,
+      "log_loss": 6.5612,
+      "conv_10": 164.0069,
+      "lift_10": 2.0688,
+      "profit_10": 4810.3472
+    },
+    "Albero limitato (CV)": {
+      "roc_auc": 0.7217,
+      "pr_auc": 0.3529,
+      "log_loss": 0.316,
+      "conv_10": 285.5,
+      "lift_10": 3.6013,
+      "profit_10": 10885.0
+    },
+    "Albero potato, alpha migliore": {
+      "roc_auc": 0.714,
+      "pr_auc": 0.322,
+      "log_loss": 0.3174,
+      "conv_10": 278.5135,
+      "lift_10": 3.5132,
+      "profit_10": 10535.6757
+    },
+    "Albero potato, regola 1 SE": {
+      "roc_auc": 0.6994,
+      "pr_auc": 0.3151,
+      "log_loss": 0.3183,
+      "conv_10": 278.5135,
+      "lift_10": 3.5132,
+      "profit_10": 10535.6757
+    },
+    "Random forest": {
+      "roc_auc": 0.7382,
+      "pr_auc": 0.3725,
+      "log_loss": 0.3103,
+      "conv_10": 294.0,
+      "lift_10": 3.7085,
+      "profit_10": 11310.0
+    },
+    "HistGradientBoosting": {
+      "roc_auc": 0.735,
+      "pr_auc": 0.3573,
+      "log_loss": 0.3124,
+      "conv_10": 289.0,
+      "lift_10": 3.6455,
+      "profit_10": 11060.0
+    },
+    "XGBoost (default ragionevoli)": {
+      "roc_auc": 0.7379,
+      "pr_auc": 0.3702,
+      "log_loss": 0.3105,
+      "conv_10": 297.0,
+      "lift_10": 3.7464,
+      "profit_10": 11460.0
+    },
+    "XGBoost + scale_pos_weight": {
+      "roc_auc": 0.7333,
+      "pr_auc": 0.3648,
+      "log_loss": 0.5339,
+      "conv_10": 290.0,
+      "lift_10": 3.6581,
+      "profit_10": 11110.0
+    },
+    "XGBoost (tuned)": {
+      "roc_auc": 0.7403,
+      "pr_auc": 0.3767,
+      "log_loss": 0.31,
+      "conv_10": 291.0,
+      "lift_10": 3.6707,
+      "profit_10": 11160.0
+    }
+  },
+  "cv_train_5fold": {
+    "Logistica (L2, C da CV)": {
+      "ROC-AUC": 0.7218,
+      "± ROC-AUC": 0.0075,
+      "PR-AUC": 0.3572,
+      "± PR-AUC": 0.0181,
+      "log-loss": 0.316,
+      "conv. nel 10% (CV)": 252.8,
+      "± conv.": 10.4957
+    },
+    "Albero potato, regola 1 SE": {
+      "ROC-AUC": 0.7154,
+      "± ROC-AUC": 0.0022,
+      "PR-AUC": 0.3465,
+      "± PR-AUC": 0.0112,
+      "log-loss": 0.3122,
+      "conv. nel 10% (CV)": 268.9271,
+      "± conv.": 9.6936
+    },
+    "Random forest": {
+      "ROC-AUC": 0.734,
+      "± ROC-AUC": 0.0088,
+      "PR-AUC": 0.386,
+      "± PR-AUC": 0.018,
+      "log-loss": 0.3091,
+      "conv. nel 10% (CV)": 278.8,
+      "± conv.": 8.9308
+    },
+    "HistGradientBoosting": {
+      "ROC-AUC": 0.7351,
+      "± ROC-AUC": 0.0065,
+      "PR-AUC": 0.3834,
+      "± PR-AUC": 0.0174,
+      "log-loss": 0.3089,
+      "conv. nel 10% (CV)": 278.6,
+      "± conv.": 11.9933
+    },
+    "XGBoost (default ragionevoli)": {
+      "ROC-AUC": 0.7387,
+      "± ROC-AUC": 0.0062,
+      "PR-AUC": 0.3903,
+      "± PR-AUC": 0.0155,
+      "log-loss": 0.3073,
+      "conv. nel 10% (CV)": 281.0,
+      "± conv.": 9.0554
+    },
+    "XGBoost (tuned)": {
+      "ROC-AUC": 0.7362,
+      "± ROC-AUC": 0.0081,
+      "PR-AUC": 0.3899,
+      "± PR-AUC": 0.0189,
+      "log-loss": 0.3078,
+      "conv. nel 10% (CV)": 282.0,
+      "± conv.": 10.0995
+    }
+  },
+  "temporal_stress_test": {
+    "casuale: validation": {
+      "conversione nel set": 0.1169,
+      "ROC-AUC XGBoost": 0.7403,
+      "ROC-AUC logistica": 0.7169,
+      "conv. 10% XGBoost": 291.0,
+      "conv. 10% logistica": 267.0,
+      "conv. 10% regola": 190.0553,
+      "conv. 10% a caso": 79.2766
+    },
+    "temporale: 70–85% delle righe": {
+      "conversione nel set": 0.1152,
+      "ROC-AUC XGBoost": 0.6677,
+      "ROC-AUC logistica": 0.6801,
+      "conv. 10% XGBoost": 216.0,
+      "conv. 10% logistica": 212.0,
+      "conv. 10% regola": 125.1221,
+      "conv. 10% a caso": 78.077
+    },
+    "temporale: ultimo 15%": {
+      "conversione nel set": 0.3934,
+      "ROC-AUC XGBoost": 0.6096,
+      "ROC-AUC logistica": 0.663,
+      "conv. 10% XGBoost": 330.0,
+      "conv. 10% logistica": 466.0,
+      "conv. 10% regola": 478.6198,
+      "conv. 10% a caso": 266.7213
+    }
+  },
+  "bootstrap_conv_10_difference_vs_xgboost": {
+    "XGBoost (tuned) − Logistica (L2, C da CV)": {
+      "differenza media": 35.898,
+      "IC 95% basso": 19.0,
+      "IC 95% alto": 54.0,
+      "% bootstrap con XGBoost migliore": 1.0
+    },
+    "XGBoost (tuned) − Random forest": {
+      "differenza media": -1.6886,
+      "IC 95% basso": -13.0,
+      "IC 95% alto": 10.0,
+      "% bootstrap con XGBoost migliore": 0.366
+    },
+    "XGBoost (tuned) − Regola poutcome = success": {
+      "differenza media": 104.5345,
+      "IC 95% basso": 85.3131,
+      "IC 95% alto": 124.6327,
+      "% bootstrap con XGBoost migliore": 1.0
+    }
+  },
+  "beats_baselines_and_logistic_on_conv_10": true
+}

@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-19T19:10:22+00:00",
+  "created_at": "2026-12-20T11:35:30+00:00",
   "data_version": "8080b0d109cb",
   "sklearn_version": "1.10.0",
   "xgboost_version": "3.4.1",
@@ -82,7 +82,7 @@
     "first_iteration_within_0.0005_of_best": 26,
     "best_cv_pr_auc": 0.3908,
     "default_cv_pr_auc": 0.3899,
-    "minutes": 3.2421
+    "minutes": 2.8013
   },
   "monotone_constraints": {
     "nessun vincolo": {
